@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ The Plush Soul - A Living Memory</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Dancing+Script:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: radial-gradient(ellipse at center, #2c1810 0%, #1a0e08 50%, #0d0704 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 200, 150, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(255, 150, 200, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+            animation: lightBreathing 8s ease-in-out infinite;
+        }
+
+        @keyframes lightBreathing {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1400px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #f4e4d4;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(244, 228, 212, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d4a574;
+            font-weight: 400;
+        }
+
+        .stage {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #3a2818 0%, #2a1810 50%, #1a0e08 100%);
+            border-radius: 20px;
+            box-shadow: 
+                0 30px 80px rgba(0,0,0,0.8),
+                inset 0 0 100px rgba(0,0,0,0.5),
+                0 0 200px rgba(212, 165, 116, 0.1);
+            overflow: hidden;
+        }
+
+        .wooden-surface {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(180deg, #2a1810 0%, #1a0e08 100%);
+            box-shadow: inset 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .wood-grain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(0,0,0,0.1) 10px,
+                rgba(0,0,0,0.1) 20px
+            );
+        }
+
+        #plushCanvas {
+            position: relative;
+            z-index: 5;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+        }
+
+        .emotion-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .emotion-overlay.active {
+            opacity: 1;
+        }
+
+        .story-container {
+            margin-top: 40px;
+            max-width: 800px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 4s forwards;
+        }
+
+        .emotion-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #f4e4d4;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .story-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #d4a574;
+            font-weight: 300;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .toy-details {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #8b6f47;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #f4e4d4;
+        }
+
+        .controls {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 5s forwards;
+        }
+
+        .soul-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #8b6f47 0%, #6b5637 100%);
+            color: #f4e4d4;
+            border: 1px solid #d4a574;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: 'Cormorant Garamond', serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .soul-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(244, 228, 212, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .soul-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .soul-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, #9b7f57 0%, #7b6647 100%);
+        }
+
+        .creation-phase {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.4rem;
+            color: #d4a574;
+            font-weight: 300;
+            opacity: 0;
+            animation: gentlePulse 3s infinite;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        .dust-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .dust-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(244, 228, 212, 0.3);
+            border-radius: 50%;
+            animation: dustFloat 20s infinite linear;
+        }
+
+        @keyframes dustFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        .memory-chip {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(42, 24, 16, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #d4a574;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            z-index: 100;
+            max-width: 250px;
+        }
+
+        .memory-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #f4e4d4;
+            margin-bottom: 10px;
+        }
+
+        .memory-count {
+            font-size: 2rem;
+            color: #d4a574;
+            font-weight: 600;
+        }
+
+        .memory-text {
+            font-size: 0.9rem;
+            color: #8b6f47;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-beat {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            opacity: 0;
+            animation: heartBeat 2s ease-out;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes heartBeat {
+            0% {
+                transform: scale(0) translate(-50%, -50%);
+                opacity: 0;
+            }
+            15% {
+                transform: scale(1.2) translate(-50%, -50%);
+                opacity: 1;
+            }
+            30% {
+                transform: scale(0.8) translate(-50%, -50%);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(0) translate(-50%, -50%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-light"></div>
+    <div class="dust-particles" id="dustParticles"></div>
+    
+    <div class="main-container">
+        <header>
+            <h1>THE PLUSH SOUL</h1>
+            <p class="tagline">Where memories come to life</p>
+        </header>
+
+        <div class="stage">
+            <div class="wooden-surface">
+                <div class="wood-grain"></div>
+            </div>
+            <canvas id="plushCanvas" width="800" height="500"></canvas>
+            <div class="emotion-overlay" id="emotionOverlay"></div>
+            <div class="creation-phase" id="creationPhase"></div>
+        </div>
+
+        <div class="story-container">
+            <h2 class="emotion-title" id="emotionTitle"></h2>
+            <p class="story-text" id="storyText"></p>
+            <div class="toy-details">
+                <div class="detail-item">
+                    <div class="detail-label">Name</div>
+                    <div class="detail-value" id="toyName"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Age</div>
+                    <div class="detail-value" id="toyAge"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Memory</div>
+                    <div class="detail-value" id="toyMemory"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="soul-btn" onclick="createNewSoul()">✨ Create New Soul</button>
+            <button class="soul-btn" onclick="preserveMemory()">📸 Preserve Memory</button>
+            <button class="soul-btn" onclick="shareStory()">💌 Share Story</button>
+        </div>
+    </div>
+
+    <div class="memory-chip">
+        <div class="memory-title">Souls Created</div>
+        <div class="memory-count" id="memoryCount">0</div>
+        <div class="memory-text">Each one holds a story</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('plushCanvas');
+        const ctx = canvas.getContext('2d');
+        const creationPhase = document.getElementById('creationPhase');
+        const emotionTitle = document.getElementById('emotionTitle');
+        const storyText = document.getElementById('storyText');
+        const toyName = document.getElementById('toyName');
+        const toyAge = document.getElementById('toyAge');
+        const toyMemory = document.getElementById('toyMemory');
+        const memoryCount = document.getElementById('memoryCount');
+        
+        // Memory tracking
+        let totalSouls = parseInt(localStorage.getItem('totalSouls') || '0');
+        memoryCount.textContent = totalSouls;
+        
+        // Emotional stories and memories
+        const emotionalStates = [
+            {
+                title: "The Guardian of Dreams",
+                story: "In the quiet hours between midnight and dawn, when the world holds its breath, this soul stands watch. Every stitch holds a promise, every fiber a memory of comfort given and received.",
+                emotion: "protective",
+                age: "ancient",
+                memory: "thousand lullabies"
+            },
+            {
+                title: "The Keeper of Secrets",
+                story: "Some stories are too precious for words, too delicate for the daylight. This plush soul has absorbed countless whispers, tears, and laughter into its very being.",
+                emotion: "understanding",
+                age: "timeless",
+                memory: "untold confessions"
+            },
+            {
+                title: "The Comfort Seeker",
+                story: "Born from the need for warmth in cold moments, this soul knows the language of hugs without translation. It exists to bridge the distance between lonely hearts.",
+                emotion: "empathetic",
+                age: "young",
+                memory: "first comfort"
+            },
+            {
+                title: "The Memory Weaver",
+                story: "Each thread is a moment frozen in time, each pattern a life lived fully. This soul doesn't just remember—it becomes the memories it holds.",
+                emotion: "nostalgic",
+                age: "wise",
+                memory: "childhood dreams"
+            },
+            {
+                title: "The Hope Carrier",
+                story: "In a world that sometimes forgets to be gentle, this soul carries the light of hope. Its purpose is simple: to remind someone that they are loved.",
+                emotion: "hopeful",
+                age: "eternal",
+                memory: "tomorrow's promise"
+            },
+            {
+                title: "The Silent Friend",
+                story: "The deepest connections need no words. This soul speaks the language of presence, of being there when no one else is, of understanding without judgment.",
+                emotion: "loyal",
+                age: "forever",
+                memory: "unspoken bonds"
+            }
+        ];
+        
+        // Realistic materials
+        const fabricTypes = [
+            { name: "worn velvet", texture: "soft", weight: "heavy", color: "#8B4513" },
+            { name: "vintage wool", texture: "coarse", weight: "medium", color: "#6B4423" },
+            { name: "aged cotton", texture: "smooth", weight: "light", color: "#D2B48C" },
+            { name: "heirloom silk", texture: "luxurious", weight: "light", color: "#F5DEB3" },
+            { name: "hand-knitted", texture: "bumpy", weight: "medium", color: "#DEB887" }
+        ];
+        
+        // Soul names
+        const soulNames = [
+            "Seraphina", "Theodore", "Amelia", "Julian", "Victoria", "Maximilian",
+            "Penelope", "Atticus", "Evangeline", "Sebastian", "Genevieve", "Nathaniel"
+        ];
+        
+        let currentSoul = null;
+        let animationFrame = 0;
+        let isCreating = false;
+        let breathingPhase = 0;
+
+        class PlushSoul {
+            constructor() {
+                this.state = emotionalStates[Math.floor(Math.random() * emotionalStates.length)];
+                this.fabric = fabricTypes[Math.floor(Math.random() * fabricTypes.length)];
+                this.name = soulNames[Math.floor(Math.random() * soulNames.length)];
+                
+                // Physical properties
+                this.size = 100 + Math.random() * 50;
+                this.wear = Math.random(); // 0 = pristine, 1 = well-loved
+                this.looseThreads = Math.floor(Math.random() * 5);
+                this.patches = Math.floor(Math.random() * 3);
+                
+                // Color variations based on age and wear
+                this.baseColor = this.adjustColorForAge(this.fabric.color);
+                this.wornColor = this.adjustColorForWear(this.baseColor);
+                
+                // Animation properties
+                this.breathing = 0;
+                this.heartBeat = 0;
+                this.subtleMovement = Math.random() * Math.PI * 2;
+                
+                // Emotional expression
+                this.eyeGaze = this.calculateEyeGaze();
+                this.mouthCurve = this.calculateMouthCurve();
+                this.posture = this.calculatePosture();
+                
+                // Unique features
+                this.scars = this.wear > 0.7 ? Math.floor(Math.random() * 3) : 0;
+                this.stains = this.wear > 0.5 ? Math.floor(Math.random() * 4) : 0;
+            }
+            
+            adjustColorForAge(color) {
+                const age = this.state.age;
+                if (age === "ancient" || age === "timeless") {
+                    return this.darkenColor(color, 30);
+                } else if (age === "young") {
+                    return this.brightenColor(color, 10);
+                }
+                return color;
+            }
+            
+            adjustColorForWear(color) {
+                return this.darkenColor(color, this.wear * 20);
+            }
+            
+            darkenColor(color, amount) {
+                const num = parseInt(color.replace('#', ''), 16);
+                const r = Math.max(0, (num >> 16) - amount);
+                const g = Math.max(0, ((num >> 8) & 0x00FF) - amount);
+                const b = Math.max(0, (num & 0x0000FF) - amount);
+                return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+            }
+            
+            brightenColor(color, amount) {
+                const num = parseInt(color.replace('#', ''), 16);
+                const r = Math.min(255, (num >> 16) + amount);
+                const g = Math.min(255, ((num >> 8) & 0x00FF) + amount);
+                const b = Math.min(255, (num & 0x0000FF) + amount);
+                return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+            }
+            
+            calculateEyeGaze() {
+                const gazes = ["gentle", "wise", "sleepy", "watchful", "dreamy"];
+                return gazes[Math.floor(Math.random() * gazes.length)];
+            }
+            
+            calculateMouthCurve() {
+                const curves = ["content", "thoughtful", "peaceful", "serene"];
+                return curves[Math.floor(Math.random() * curves.length)];
+            }
+            
+            calculatePosture() {
+                const postures = ["hunched", "upright", "leaning", "curled"];
+                return postures[Math.floor(Math.random() * postures.length)];
+            }
+            
+            draw(x, y, progress = 1) {
+                ctx.save();
+                
+                // Apply breathing animation
+                const breathScale = 1 + Math.sin(this.breathing) * 0.02;
+                const subtleShift = Math.sin(this.subtleMovement) * 2;
+                
+                ctx.translate(x + subtleShift, y);
+                ctx.scale(breathScale, breathScale);
+                
+                // Shadow with realistic falloff
+                this.drawRealisticShadow();
+                
+                // Main body with realistic fabric rendering
+                this.drawRealisticBody(progress);
+                
+                // Head with personality
+                this.drawRealisticHead(progress);
+                
+                // Limbs with natural positioning
+                this.drawRealisticLimbs(progress);
+                
+                // Face with deep emotion
+                if (progress > 0.6) {
+                    this.drawRealisticFace((progress - 0.6) * 2.5);
+                }
+                
+                // Signs of love and age
+                if (progress > 0.8) {
+                    this.drawWearAndTear((progress - 0.8) * 5);
+                }
+                
+                ctx.restore();
+            }
+            
+            drawRealisticShadow() {
+                const gradient = ctx.createRadialGradient(0, this.size + 20, 0, 0, this.size + 20, this.size);
+                gradient.addColorStop(0, 'rgba(0, 0, 0, 0.4)');
+                gradient.addColorStop(0.5, 'rgba(0, 0, 0, 0.2)');
+                gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.ellipse(0, this.size + 20, this.size * 0.8, this.size * 0.3, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            drawRealisticBody(progress) {
+                // Main body with fabric texture
+                const gradient = ctx.createRadialGradient(-20, -20, 0, 0, 0, this.size);
+                gradient.addColorStop(0, this.baseColor);
+                gradient.addColorStop(0.7, this.wornColor);
+                gradient.addColorStop(1, this.darkenColor(this.wornColor, 20));
+                
+                ctx.fillStyle = gradient;
+                
+                // Body shape based on posture
+                ctx.beginPath();
+                if (this.posture === "hunched") {
+                    ctx.ellipse(0, 20, this.size * 0.9, this.size * 1.1, 0.1, 0, Math.PI * 2);
+                } else if (this.posture === "curled") {
+                    ctx.ellipse(0, 10, this.size * 0.8, this.size * 1.2, 0, 0, Math.PI * 2);
+                } else {
+                    ctx.ellipse(0, 0, this.size * 0.85, this.size, 0, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                
+                // Fabric texture simulation
+                this.drawFabricTexture();
+                
+                // Belly patch (sign of being well-loved)
+                if (this.wear > 0.3) {
+                    ctx.fillStyle = this.lightenColor(this.baseColor, 15);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 20, this.size * 0.4, this.size * 0.5, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            drawFabricTexture() {
+                ctx.save();
+                ctx.globalAlpha = 0.1;
+                
+                if (this.fabric.texture === "coarse") {
+                    // Wool texture
+                    for (let i = 0; i < 100; i++) {
+                        const x = (Math.random() - 0.5) * this.size * 2;
+                        const y = (Math.random() - 0.5) * this.size * 2;
+                        const length = Math.random() * 5 + 2;
+                        
+                        ctx.strokeStyle = this.darkenColor(this.baseColor, 10);
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(x, y);
+                        ctx.lineTo(x + Math.random() * 4 - 2, y + length);
+                        ctx.stroke();
+                    }
+                } else if (this.fabric.texture === "bumpy") {
+                    // Knitted texture
+                    ctx.fillStyle = this.darkenColor(this.baseColor, 5);
+                    for (let i = 0; i < 50; i++) {
+                        const x = (Math.random() - 0.5) * this.size * 1.5;
+                        const y = (Math.random() - 0.5) * this.size * 1.5;
+                        ctx.beginPath();
+                        ctx.arc(x, y, 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                
+                ctx.restore();
+            }
+            
+            drawRealisticHead(progress) {
+                // Head with aging effects
+                const gradient = ctx.createRadialGradient(-10, -this.size - 20, 0, 0, -this.size - 20, this.size * 0.6);
+                gradient.addColorStop(0, this.baseColor);
+                gradient.addColorStop(0.8, this.wornColor);
+                gradient.addColorStop(1, this.darkenColor(this.wornColor, 15));
+                
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(0, -this.size, this.size * 0.6, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Ears
+                this.drawRealisticEars(progress);
+            }
+            
+            drawRealisticEars(progress) {
+                ctx.fillStyle = this.wornColor;
+                
+                // Left ear
+                ctx.beginPath();
+                ctx.ellipse(-this.size * 0.4, -this.size * 1.3, this.size * 0.15, this.size * 0.25, -0.3, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Right ear
+                ctx.beginPath();
+                ctx.ellipse(this.size * 0.4, -this.size * 1.3, this.size * 0.15, this.size * 0.25, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Inner ears (darker with age)
+                ctx.fillStyle = this.darkenColor(this.wornColor, 20);
+                ctx.beginPath();
+                ctx.ellipse(-this.size * 0.4, -this.size * 1.3, this.size * 0.08, this.size * 0.15, -0.3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(this.size * 0.4, -this.size * 1.3, this.size * 0.08, this.size * 0.15, 0.3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            drawRealisticLimbs(progress) {
+                ctx.fillStyle = this.wornColor;
+                
+                // Arms
+                ctx.save();
+                ctx.rotate(-0.2);
+                ctx.beginPath();
+                ctx.ellipse(-this.size * 0.7, 0, this.size * 0.2, this.size * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                ctx.save();
+                ctx.rotate(0.2);
+                ctx.beginPath();
+                ctx.ellipse(this.size * 0.7, 0, this.size * 0.2, this.size * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+                
+                // Legs
+                ctx.beginPath();
+                ctx.ellipse(-this.size * 0.3, this.size * 0.8, this.size * 0.25, this.size * 0.4, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(this.size * 0.3, this.size * 0.8, this.size * 0.25, this.size * 0.4, 0, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Paws
+                ctx.fillStyle = this.darkenColor(this.wornColor, 10);
+                ctx.beginPath();
+                ctx.ellipse(-this.size * 0.7, this.size * 0.3, this.size * 0.15, this.size * 0.2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.ellipse(this.size * 0.7, this.size * 0.3, this.size * 0.15, this.size * 0.2, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            drawRealisticFace(progress) {
+                // Eyes that show soul
+                this.drawSoulfulEyes(progress);
+                
+                // Nose
+                ctx.fillStyle = this.darkenColor(this.wornColor, 30);
+                ctx.beginPath();
+                if (this.wear > 0.5) {
+                    // Worn, soft nose
+                    ctx.ellipse(0, -this.size + 10, 6, 4, 0, 0, Math.PI * 2);
+                } else {
+                    // More defined nose
+                    ctx.arc(0, -this.size + 10, 4, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                
+                // Mouth with emotion
+                this.drawEmotionalMouth(progress);
+            }
+            
+            drawSoulfulEyes(progress) {
+                const eyeY = -this.size;
+                const eyeSpacing = this.size * 0.2;
+                
+                // Eye whites (aged and soft)
+                ctx.fillStyle = this.wear > 0.5 ? '#f5f5dc' : '#ffffff';
+                ctx.globalAlpha = 0.9;
+                
+                if (this.eyeGaze === "sleepy") {
+                    // Half-closed eyes
+                    ctx.strokeStyle = '#333';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(-eyeSpacing, eyeY, this.size * 0.08, 0.2 * Math.PI, 0.8 * Math.PI);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(eyeSpacing, eyeY, this.size * 0.08, 0.2 * Math.PI, 0.8 * Math.PI);
+                    ctx.stroke();
+                } else {
+                    // Open eyes with depth
+                    ctx.beginPath();
+                    ctx.ellipse(-eyeSpacing, eyeY, this.size * 0.08, this.size * 0.1, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.ellipse(eyeSpacing, eyeY, this.size * 0.08, this.size * 0.1, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Pupils with emotion
+                    ctx.fillStyle = '#2c1810';
+                    if (this.eyeGaze === "wise") {
+                        // Smaller, focused pupils
+                        ctx.beginPath();
+                        ctx.arc(-eyeSpacing, eyeY, this.size * 0.03, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(eyeSpacing, eyeY, this.size * 0.03, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        // Softer pupils
+                        ctx.beginPath();
+                        ctx.arc(-eyeSpacing, eyeY, this.size * 0.04, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(eyeSpacing, eyeY, this.size * 0.04, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    // Light reflection (life in the eyes)
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                    ctx.beginPath();
+                    ctx.arc(-eyeSpacing + 2, eyeY - 2, this.size * 0.02, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(eyeSpacing + 2, eyeY - 2, this.size * 0.02, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                ctx.globalAlpha = 1;
+            }
+            
+            drawEmotionalMouth(progress) {
+                ctx.strokeStyle = this.darkenColor(this.wornColor, 25);
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                
+                ctx.beginPath();
+                if (this.mouthCurve === "content") {
+                    // Gentle smile
+                    ctx.arc(0, -this.size + 20, this.size * 0.1, 0.2 * Math.PI, 0.8 * Math.PI);
+                } else if (this.mouthCurve === "thoughtful") {
+                    // Straight, thoughtful line
+                    ctx.moveTo(-this.size * 0.08, -this.size + 25);
+                    ctx.lineTo(this.size * 0.08, -this.size + 25);
+                } else if (this.mouthCurve === "peaceful") {
+                    // Very slight smile
+                    ctx.arc(0, -this.size + 30, this.size * 0.08, 0.3 * Math.PI, 0.7 * Math.PI);
+                } else {
+                    // Serene, neutral
+                    ctx.arc(0, -this.size + 22, this.size * 0.06, 0.25 * Math.PI, 0.75 * Math.PI);
+                }
+                ctx.stroke();
+            }
+            
+            drawWearAndTear(progress) {
+                // Loose threads
+                ctx.strokeStyle = this.baseColor;
+                ctx.lineWidth = 0.5;
+                for (let i = 0; i < this.looseThreads; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const startX = Math.cos(angle) * this.size * 0.8;
+                    const startY = Math.sin(angle) * this.size * 0.8 + 20;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.quadraticCurveTo(
+                        startX + Math.random() * 10 - 5,
+                        startY + Math.random() * 10 - 5,
+                        startX + Math.random() * 20 - 10,
+                        startY + Math.random() * 20 - 10
+                    );
+                    ctx.stroke();
+                }
+                
+                // Patches
+                for (let i = 0; i < this.patches; i++) {
+                    ctx.fillStyle = this.lightenColor(this.baseColor, Math.random() * 20);
+                    ctx.globalAlpha = 0.7;
+                    const patchX = (Math.random() - 0.5) * this.size;
+                    const patchY = (Math.random() - 0.5) * this.size;
+                    ctx.fillRect(patchX, patchY, 15, 15);
+                    
+                    // Patch stitching
+                    ctx.strokeStyle = this.darkenColor(this.baseColor, 20);
+                    ctx.lineWidth = 0.5;
+                    ctx.strokeRect(patchX, patchY, 15, 15);
+                }
+                ctx.globalAlpha = 1;
+                
+                // Stains (subtle discoloration)
+                for (let i = 0; i < this.stains; i++) {
+                    const stainX = (Math.random() - 0.5) * this.size * 1.5;
+                    const stainY = (Math.random() - 0.5) * this.size * 1.5;
+                    const gradient = ctx.createRadialGradient(stainX, stainY, 0, stainX, stainY, 20);
+                    gradient.addColorStop(0, `rgba(139, 69, 19, ${0.1 * this.wear})`);
+                    gradient.addColorStop(1, 'rgba(139, 69, 19, 0)');
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(stainX, stainY, 20, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            lightenColor(color, amount) {
+                const num = parseInt(color.replace('#', ''), 16);
+                const r = Math.min(255, (num >> 16) + amount);
+                const g = Math.min(255, ((num >> 8) & 0x00FF) + amount);
+                const b = Math.min(255, (num & 0x0000FF) + amount);
+                return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+            }
+        }
+
+        function createDustParticles() {
+            const container = document.getElementById('dustParticles');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'dust-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (20 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function createHeartBeat(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-beat';
+            heart.innerHTML = '❤️';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        function animateSoulCreation() {
+            if (!currentSoul || !isCreating) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Update animations
+            currentSoul.breathing = breathingPhase;
+            currentSoul.subtleMovement += 0.01;
+            breathingPhase += 0.02;
+            
+            const totalFrames = 300;
+            const phaseFrames = 75;
+            
+            if (animationFrame < phaseFrames) {
+                // Phase 1: Gathering memories
+                const progress = animationFrame / phaseFrames;
+                creationPhase.textContent = 'Gathering memories from the ether...';
+                creationPhase.style.opacity = 1 - progress * 0.5;
+                
+                // Draw memory particles
+                for (let i = 0; i < 5; i++) {
+                    const angle = (animationFrame / 20 + i * Math.PI / 2.5) % (Math.PI * 2);
+                    const radius = 100 + i * 30;
+                    const x = canvas.width / 2 + Math.cos(angle) * radius;
+                    const y = canvas.height / 2 + Math.sin(angle) * radius;
+                    
+                    ctx.fillStyle = `rgba(244, 228, 212, ${0.3 * (1 - progress)})`;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                currentSoul.draw(canvas.width / 2, canvas.height / 2, progress * 0.2);
+                
+            } else if (animationFrame < phaseFrames * 2) {
+                // Phase 2: Weaving the fabric of existence
+                const progress = (animationFrame - phaseFrames) / phaseFrames;
+                creationPhase.textContent = 'Weaving threads of love and time...';
+                
+                currentSoul.draw(canvas.width / 2, canvas.height / 2, 0.2 + progress * 0.3);
+                
+                // Thread effects
+                ctx.strokeStyle = `rgba(212, 165, 116, ${0.5 * (1 - progress)})`;
+                ctx.lineWidth = 1;
+                for (let i = 0; i < 10; i++) {
+                    ctx.beginPath();
+                    const startX = Math.random() * canvas.width;
+                    const startY = Math.random() * canvas.height;
+                    ctx.moveTo(startX, startY);
+                    ctx.quadraticCurveTo(
+                        canvas.width / 2,
+                        canvas.height / 2,
+                        canvas.width / 2 + (Math.random() - 0.5) * 100,
+                        canvas.height / 2 + (Math.random() - 0.5) * 100
+                    );
+                    ctx.stroke();
+                }
+                
+            } else if (animationFrame < phaseFrames * 3) {
+                // Phase 3: Breathing life into the soul
+                const progress = (animationFrame - phaseFrames * 2) / phaseFrames;
+                creationPhase.textContent = 'Breathing life into memories...';
+                
+                currentSoul.draw(canvas.width / 2, canvas.height / 2, 0.5 + progress * 0.3);
+                
+                // Life glow
+                const gradient = ctx.createRadialGradient(
+                    canvas.width / 2, canvas.height / 2, 0,
+                    canvas.width / 2, canvas.height / 2, 200
+                );
+                gradient.addColorStop(0, `rgba(244, 228, 212, ${0.1 * progress})`);
+                gradient.addColorStop(1, 'rgba(244, 228, 212, 0)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Heart beats
+                if (animationFrame % 20 === 0) {
+                    const rect = canvas.getBoundingClientRect();
+                    createHeartBeat(
+                        rect.left + canvas.width / 2,
+                        rect.top + canvas.height / 2
+                    );
+                }
+                
+            } else if (animationFrame < phaseFrames * 4) {
+                // Phase 4: The soul awakens
+                const progress = (animationFrame - phaseFrames * 3) / phaseFrames;
+                creationPhase.textContent = 'The soul awakens...';
+                
+                currentSoul.draw(canvas.width / 2, canvas.height / 2, 0.8 + progress * 0.2);
+                
+                // Display story
+                if (progress > 0.3) {
+                    emotionTitle.textContent = currentSoul.state.title;
+                    storyText.textContent = currentSoul.state.story;
+                    toyName.textContent = currentSoul.name;
+                    toyAge.textContent = currentSoul.state.age;
+                    toyMemory.textContent = currentSoul.state.memory;
+                }
+                
+                creationPhase.style.opacity = 1 - progress;
+                
+            } else {
+                // Complete - soul is alive
+                creationPhase.style.display = 'none';
+                currentSoul.draw(canvas.width / 2, canvas.height / 2, 1);
+                
+                // Continue living animation
+                currentSoul.draw(canvas.width / 2, canvas.height / 2, 1);
+                
+                isCreating = false;
+                return;
+            }
+            
+            animationFrame++;
+            requestAnimationFrame(animateSoulCreation);
+        }
+
+        function createNewSoul() {
+            // Reset animation
+            animationFrame = 0;
+            breathingPhase = 0;
+            isCreating = true;
+            creationPhase.style.display = 'block';
+            creationPhase.style.opacity = 1;
+            emotionTitle.textContent = '';
+            storyText.textContent = '';
+            toyName.textContent = '';
+            toyAge.textContent = '';
+            toyMemory.textContent = '';
+            
+            // Create new soul
+            currentSoul = new PlushSoul();
+            
+            // Create atmosphere
+            createDustParticles();
+            
+            // Update memory count
+            totalSouls++;
+            localStorage.setItem('totalSouls', totalSouls.toString());
+            memoryCount.textContent = totalSouls;
+            
+            // Start animation
+            animateSoulCreation();
+        }
+
+        function preserveMemory() {
+            if (!currentSoul) return;
+            
+            const link = document.createElement('a');
+            link.download = `${currentSoul.name}_the_${currentSoul.state.emotion}_soul.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        function shareStory() {
+            if (!currentSoul) return;
+            
+            const shareText = `I met ${currentSoul.name}, ${currentSoul.state.title}. ${currentSoul.state.story.substring(0, 100)}...`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'A Plush Soul\'s Story',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(shareText + ' ' + window.location.href);
+                alert('Story copied to share!');
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            createNewSoul();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                createNewSoul();
+            } else if (e.key === 's' || e.key === 'S') {
+                preserveMemory();
+            } else if (e.key === 'h' || e.key === 'H') {
+                shareStory();
+            }
+        });
+
+        // Continue living animation
+        function livingAnimation() {
+            if (!isCreating && currentSoul) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                currentSoul.breathing = breathingPhase;
+                currentSoul.subtleMovement += 0.005;
+                breathingPhase += 0.015;
+                currentSoul.draw(canvas.width / 2, canvas.height / 2, 1);
+            }
+            requestAnimationFrame(livingAnimation);
+        }
+        livingAnimation();
+    </script>
+</body>
+</html>
